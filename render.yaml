@@ -1,0 +1,15 @@
+# render.yaml - Auto configuration for Render.com
+services:
+  - type: web
+    name: muja-products
+    runtime: node
+    rootDir: .
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 18
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=512
+    healthCheckPath: /
+    autoDeploy: true
