@@ -54,12 +54,17 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-4" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <Link href="/cart" className="relative" style={{ width: '44px', height: '44px', borderRadius: '50%', background: 'var(--color-cream-dark)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-coconut)', transition: 'var(--transition-fast)' }} aria-label={`ตะกร้าสินค้า - ${cartCount} รายการ`} onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--color-gold)'; e.currentTarget.style.color = 'white'; e.currentTarget.style.transform = 'scale(1.1) rotate(-5deg)'; }} onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--color-cream-dark)'; e.currentTarget.style.color = 'var(--color-coconut)'; e.currentTarget.style.transform = 'none'; }}>
+          <button
+            onClick={() => window.location.href = '/cart'}
+            className="cart-btn relative"
+            style={{ width: '44px', height: '44px', borderRadius: '50%', background: 'var(--color-cream-dark)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-coconut)', transition: 'var(--transition-fast)', cursor: 'pointer' }}
+            aria-label={`ตะกร้าสินค้า - ${cartCount} รายการ`}
+          >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
             {cartCount > 0 && (
               <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-[var(--color-green)] text-white rounded-[9px] text-[0.7rem] font-bold flex items-center justify-center px-1 animate-pulse" style={{ animation: 'pulse 2s infinite' }}>{cartCount}</span>
             )}
-          </Link>
+          </button>
           <button
             className="md:hidden"
             style={{ width: '44px', height: '44px', borderRadius: 'var(--radius-md)', background: 'var(--color-cream-dark)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-coconut)' }}

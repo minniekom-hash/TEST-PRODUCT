@@ -340,3 +340,10 @@ input { font-family: inherit; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-coconut); }
+
+/* Cart button hover */
+.cart-btn:hover {
+  background: var(--color-gold) !important;
+  color: white !important;
+  transform: scale(1.1) rotate(-5deg) !important;
+}
