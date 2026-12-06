@@ -20,7 +20,6 @@ export default function Header() {
       className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-400 ${
         scrolled ? 'bg-[var(--color-cream)]/95 backdrop-blur-[20px] shadow-[var(--shadow-soft)]' : 'bg-[var(--color-cream)]/85 backdrop-blur-[20px] border-b border-[rgba(107,79,61,0.08)]'
       }`}
-      style={{ '--color-cream': 'var(--color-cream)' }}
     >
       <div className="container" style={{ height: '72px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Link href="/" className="flex items-center gap-2.5" style={{ fontFamily: "'Nunito', sans-serif", fontWeight: 800, fontSize: '1.5rem', color: 'var(--color-coconut)' }} aria-label="MUJA Products - หน้าหลัก">
