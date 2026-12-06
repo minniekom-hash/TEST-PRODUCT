@@ -247,7 +247,7 @@ export default function CartPage() {
                 </span>
               </div>
               <div className="summary-divider" style={{ height: '1px', background: 'rgba(107, 79, 61, 0.1)', margin: '8px 0' }} />
-              <div className="summary-row total flex justify-between items-center py-3 border-t-2 border-[rgba(212,165,116,0.3)] mt-2 pt-5" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', fontSize: '0.95rem', fontFamily: "'Nunito', sans-serif", fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-coconut)', paddingTop: '20px', marginTop: '8px', borderTop: '2px solid rgba(212, 165, 116, 0.3)' }}>
+              <div className="summary-row total flex justify-between items-center py-3 border-t-2 border-[rgba(212,165,116,0.3)] mt-2 pt-5" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', fontFamily: "'Nunito', sans-serif", fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-coconut)', paddingTop: '20px', marginTop: '8px', borderTop: '2px solid rgba(212, 165, 116, 0.3)' }}>
                 <span className="summary-label" style={{ color: 'var(--color-text-light)' }}>รวมทั้งสิ้น</span>
                 <span className="summary-value" style={{ fontWeight: 600, color: 'var(--color-coconut)' }}>{formatPrice(total)}</span>
               </div>
