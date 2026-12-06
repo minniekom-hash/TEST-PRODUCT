@@ -282,11 +282,11 @@ export default function CartPage() {
                       transition: 'var(--transition-fast)'
                     }}
                     aria-label="รหัสโปรโมชั่น"
-                    disabled={appliedPromo}
+                    disabled={!!appliedPromo}
                   />
                   <button
                     type="submit"
-                    disabled={appliedPromo}
+                    disabled={!!appliedPromo}
                     className="promo-btn px-5 py-3 rounded-[var(--radius-md)] font-semibold text-sm whitespace-nowrap transition-all"
                     style={{
                       padding: '12px 20px',
