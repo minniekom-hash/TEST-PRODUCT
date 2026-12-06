@@ -347,3 +347,30 @@ input { font-family: inherit; }
   color: white !important;
   transform: scale(1.1) rotate(-5deg) !important;
 }
+
+/* Nav link styles */
+.nav-link {
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  transition: var(--transition-fast);
+  position: relative;
+  display: inline-block;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--color-gold);
+  transition: var(--transition-normal);
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after { width: 80%; }
+.nav-link:hover { color: var(--color-coconut); background: rgba(212, 165, 116, 0.1); }
