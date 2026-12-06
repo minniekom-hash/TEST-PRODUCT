@@ -11,6 +11,10 @@ const nextConfig = {
     ],
     unoptimized: true,
   },
+  // Disable static generation for pages that need client-side features
+  staticPageGenerationTimeout: 180,
+  // Ensure proper trailing slash handling
+  trailingSlash: false,
 }
 
 module.exports = nextConfig

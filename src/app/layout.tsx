@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import Loader from '@/components/Loader';
 import FloatingShapes from '@/components/FloatingShapes';
 import CoconutParticles from '@/components/CoconutParticles';
+import ViewportToggle from '@/components/ViewportToggle';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
@@ -37,6 +38,7 @@ export default function RootLayout({
             <Header />
             <main id="main">{children}</main>
             <Footer />
+            <ViewportToggle />
           </ToastProvider>
         </CartProvider>
       </body>
