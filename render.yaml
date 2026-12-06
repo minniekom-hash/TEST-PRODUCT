@@ -1,4 +1,4 @@
-# render.yaml - Auto configuration for Render.com
+# render.yaml - Auto configuration for Render.com (Node.js runtime - ไม่ใช้ Docker)
 services:
   - type: web
     name: muja-products
@@ -11,5 +11,9 @@ services:
         value: 18
       - key: NODE_OPTIONS
         value: --max-old-space-size=512
+      - key: NEXT_TELEMETRY_DISABLED
+        value: 1
+      - key: NODE_ENV
+        value: production
     healthCheckPath: /
     autoDeploy: true

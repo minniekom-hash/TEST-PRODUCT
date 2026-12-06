@@ -1,113 +1,164 @@
-# Render.com Deployment Guide for MUJA Products
+# 🚀 MUJA Products - Render.com Deployment Guide
 
-## ✅ Fixed Configuration
+## ✅ Pre-Deploy Checklist
 
-### 1. `next.config.js` - Added standalone output
-```javascript
-output: 'standalone',
-images: { unoptimized: true }
-```
-
-### 2. `render.yaml` - Auto-deploy config
-```yaml
-services:
-  - type: web
-    name: muja-products
-    runtime: node
-    rootDir: muja-nextjs
-    buildCommand: npm install && npm run build
-    startCommand: npm start
-    envVars:
-      - key: NODE_VERSION
-        value: 18
-      - key: NODE_OPTIONS
-        value: --max-old-space-size=512
-```
-
----
-
-## 🚀 Deploy Steps
-
-### Option 1: Render Dashboard (Manual)
-1. Push code to GitHub
-2. Go to [dashboard.render.com](https://dashboard.render.com)
-3. **New** → **Web Service**
-4. Connect GitHub repo
-5. Settings:
-   - **Name**: `muja-products`
-   - **Root Directory**: `muja-nextjs` (if mono-repo)
-   - **Build Command**: `npm install && npm run build`
-   - **Start Command**: `npm start`
-   - **Node Version**: `18`
-6. **Create Web Service**
-
-### Option 2: render.yaml (Auto)
-1. Push `render.yaml` to repo root
-2. Render Dashboard → **New** → **Blueprint**
-3. Select repo → **Apply**
-4. Auto-detects config from `render.yaml`
-
----
-
-## 🔧 Build Process
+Before pushing to GitHub, verify locally:
 
 ```bash
-# Local test (run before deploy)
-cd muja-nextjs
+cd D:\00000\0\muja-nextjs
+
+# Install dependencies
+npm install
+
+# Run build (must succeed)
 npm run build
+
+# Test production server locally
 npm start
-# Test http://localhost:3000
+# Open http://localhost:3000 in your browser
 ```
 
-### What `output: 'standalone'` does:
-- Creates `.next/standalone/` folder with only production files
-- Reduces deployment size ~80%
-- Faster cold starts on Render
-- Includes only needed node_modules
+---
+
+## 📦 Step 1: Push to GitHub
+
+### Option A: Using GitHub Desktop (Recommended for beginners)
+
+1. Download and install [GitHub Desktop](https://desktop.github.com/)
+2. Open GitHub Desktop → **File → Add Local Repository...**
+3. Select folder: `D:\00000\0\muja-nextjs`
+4. Click **"Create a new Repository & Add..."**
+5. Set repository name: `muja-nextjs` (or your preferred name)
+6. In the **Summary** field, type: `Initial commit`
+7. Click **"Commit to main"**
+8. Click **"Publish repository"** (blue button at top)
+9. Keep repository **Public** or **Private** (your choice)
+10. Click **"Publish Repository"**
+
+### Option B: Using Command Line
+
+```bash
+cd D:\00000\0\muja-nextjs
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/muja-nextjs.git
+git push -u origin main
+```
+
+*(Replace `YOUR_USERNAME` with your actual GitHub username)*
+
+---
+
+## ☁️ Step 2: Deploy on Render.com
+
+### Option 1: Using render.yaml (Auto-configure)
+
+1. Go to [dashboard.render.com](https://dashboard.render.com)
+2. Click **"New +" → "Blueprint"**
+3. Connect your GitHub account
+4. Select the `muja-nextjs` repository
+5. Render will auto-detect `render.yaml` and configure everything
+6. Click **"Apply"**
+7. Wait for deployment (2-5 minutes)
+
+### Option 2: Manual Web Service
+
+1. Go to [dashboard.render.com](https://dashboard.render.com)
+2. Click **"New +" → "Web Service"**
+3. Connect GitHub and select `muja-nextjs` repository
+4. Configure settings:
+
+| Setting | Value |
+|---------|-------|
+| **Name** | `muja-products` |
+| **Environment** | `Node` |
+| **Region** | Choose closest to you |
+| **Branch** | `main` |
+| **Root Directory** | `.` (leave default) |
+| **Build Command** | `npm install && npm run build` |
+| **Start Command** | `npm start` |
+| **Node Version** | `18` |
+
+5. Add Environment Variables (if any):
+   - `NEXT_TELEMETRY_DISABLED` = `1`
+   - `NODE_ENV` = `production`
+   - `NODE_OPTIONS` = `--max-old-space-size=512`
+
+6. Click **"Create Web Service"**
+7. Wait for deployment to complete
+
+---
+
+## 🔗 Your Live Site
+
+After deployment, Render will give you a URL like:
+```
+https://muja-products.onrender.com
+```
+
+---
+
+## 📁 Project Structure
+
+```
+muja-nextjs/
+├── public/                 # Static assets
+├── src/
+│   ├── app/
+│   │   ├── globals.css     # Global styles
+│   │   ├── layout.tsx      # Root layout
+│   │   ├── page.tsx        # Home page
+│   │   └── cart/           # Cart page
+│   ├── components/         # React components
+│   ├── context/            # CartContext
+│   ├── lib/                # Product data
+│   └── types/              # TypeScript types
+├── .gitignore              # Git ignore rules
+├── .dockerignore           # Docker ignore rules
+├── .env.example            # Environment variable template
+├── Dockerfile              # Container deployment (backup)
+├── next.config.js          # Next.js config (standalone output)
+├── package.json            # Dependencies & scripts
+├── render.yaml             # Render.com auto-deploy config
+├── tsconfig.json           # TypeScript config
+└── README.md               # Project documentation
+```
 
 ---
 
 ## 🐛 Troubleshooting
 
-| Error | Fix |
-|-------|-----|
-| `Error: listen EADDRINUSE` | Render sets PORT automatically, `next start` handles it |
-| `Out of memory` | Added `NODE_OPTIONS=--max-old-space-size=512` |
-| `Sharp not found` | `images.unoptimized: true` disables image optimization |
-| `Module not found` | Check `rootDir: muja-nextjs` in render.yaml |
-| `Build timeout` | Free tier 15min limit - `standalone` speeds up build |
+| Error | Solution |
+|-------|----------|
+| Build timeout (>15 min) | Render free tier limit. Use `output: 'standalone'` (already configured) |
+| Out of memory | `NODE_OPTIONS=--max-old-space-size=512` already set in render.yaml |
+| Image optimization errors | `unoptimized: true` already set in next.config.js |
+| Module not found | Check `rootDir: .` in render.yaml |
+| `EADDRINUSE` | Render sets PORT automatically; `next start` handles it |
 
 ---
 
-## 📊 Render Free Tier Limits
-- **RAM**: 512 MB
-- **CPU**: Shared
-- **Build time**: 15 minutes
-- **Bandwidth**: 100 GB/month
-- **Sleeps after 15 min inactivity** (cold start ~10-30s)
+## 🔄 Updating After Deployment
+
+1. Make changes to your code locally
+2. Commit and push to GitHub:
+   ```bash
+   git add .
+   git commit -m "Your changes"
+   git push
+   ```
+3. Render will **auto-deploy** on every push to `main`
 
 ---
 
-## ✅ Pre-deploy Checklist
+## 🌐 Alternative: Vercel (Zero-Config)
 
-- [ ] `npm run build` works locally
-- [ ] `npm start` works locally  
-- [ ] `.gitignore` includes `.next/`, `node_modules/`
-- [ ] `render.yaml` in repo root (optional)
-- [ ] `next.config.js` has `output: 'standalone'`
-- [ ] Push to GitHub
-- [ ] Deploy on Render
+If Render has issues, Vercel is recommended for Next.js:
 
----
-
-## 🔗 Alternative: Vercel (Recommended)
-
-If Render keeps failing, Vercel is zero-config for Next.js:
-
-```bash
-# 1. Push to GitHub
-# 2. Go to vercel.com → Import Project
-# 3. Deploy - Done in 60 seconds
-```
-
-**Benefits**: No config needed, ISR support, Image Optimization, Edge Functions, Custom domains free.
+1. Push code to GitHub
+2. Go to [vercel.com](https://vercel.com)
+3. Click **"Add New → Project"**
+4. Import your GitHub repository
+5. Click **"Deploy"** - done in 60 seconds
