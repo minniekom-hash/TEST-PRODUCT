@@ -30,7 +30,6 @@ export default function Header() {
         <nav className={`flex items-center gap-8 ${mobileMenuOpen ? 'open' : ''}`} style={{ 
           display: 'flex', 
           alignItems: 'center', 
-          gap: '32px',
           position: mobileMenuOpen ? 'fixed' : 'static',
           top: mobileMenuOpen ? '72px' : 'auto',
           left: mobileMenuOpen ? '0' : 'auto',
